@@ -1,0 +1,166 @@
+{
+  "expenses": [
+    {
+      "id": "1",
+      "description": "Despesa 1",
+      "valueInCents": 91887,
+      "categoryId": "1",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2",
+      "description": "Despesa 2",
+      "valueInCents": 119,
+      "categoryId": "2",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "3",
+      "description": "Despesa 3",
+      "valueInCents": 33186,
+      "categoryId": "3",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "4",
+      "description": "Despesa 4",
+      "valueInCents": 61442,
+      "categoryId": "4",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "5",
+      "description": "Despesa 5",
+      "valueInCents": 2313,
+      "categoryId": "5",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "6",
+      "description": "Despesa 6",
+      "valueInCents": 11622,
+      "categoryId": "1",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "7",
+      "description": "Despesa 7",
+      "valueInCents": 97938,
+      "categoryId": "2",
+      "date": "2026-11-24"
+    },
+    {
+      "id": "8",
+      "description": "Despesa 8",
+      "valueInCents": 35818,
+      "categoryId": "3",
+      "date": "2026-11-23"
+    },
+    {
+      "id": "9",
+      "description": "Despesa 9",
+      "valueInCents": 64946,
+      "categoryId": "4",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "10",
+      "description": "Despesa 10",
+      "valueInCents": 30996,
+      "categoryId": "5",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "11",
+      "description": "Despesa 11",
+      "valueInCents": 15869,
+      "categoryId": "1",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "12",
+      "description": "Despesa 12",
+      "valueInCents": 40519,
+      "categoryId": "2",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "13",
+      "description": "Despesa 13",
+      "valueInCents": 52302,
+      "categoryId": "3",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "14",
+      "description": "Despesa 14",
+      "valueInCents": 48295,
+      "categoryId": "4",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "15",
+      "description": "Despesa 15",
+      "valueInCents": 53541,
+      "categoryId": "5",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "16",
+      "description": "Despesa 16",
+      "valueInCents": 66181,
+      "categoryId": "1",
+      "date": "2026-11-15"
+    },
+    {
+      "id": "17",
+      "description": "Despesa 17",
+      "valueInCents": 87248,
+      "categoryId": "2",
+      "date": "2026-11-14"
+    },
+    {
+      "id": "18",
+      "description": "Despesa 18",
+      "valueInCents": 76872,
+      "categoryId": "3",
+      "date": "2026-11-13"
+    },
+    {
+      "id": "19",
+      "description": "Despesa 19",
+      "valueInCents": 57317,
+      "categoryId": "4",
+      "date": "2026-11-12"
+    },
+    {
+      "id": "20",
+      "description": "Despesa 20",
+      "valueInCents": 83021,
+      "categoryId": "5",
+      "date": "2026-11-11"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "Alimentação"
+    },
+    {
+      "id": "2",
+      "name": "Transporte"
+    },
+    {
+      "id": "3",
+      "name": "Moradia"
+    },
+    {
+      "id": "4",
+      "name": "Saúde"
+    },
+    {
+      "id": "5",
+      "name": "Lazer"
+    }
+  ]
+}
