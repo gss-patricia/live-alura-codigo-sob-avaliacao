@@ -3,45 +3,40 @@ import { Category } from '@/lib/types';
 interface Props {
   categories: Category[];
   selected: string;
-  onSelect: (categoryId: string) => void;
+  onSelect: (id: string) => void;
 }
 
-// BUG: usa <div onClick> em vez de <button> — não acessível por teclado
-// BUG: contraste baixo no texto inativo (text-gray-400 seria cor muito clara)
+// BUG: <div onClick> em vez de <button> — não acessível por teclado
+// BUG: cor do texto inativo (#94a3b8) não passa WCAG em fundo claro
 export function CategoryFilter({ categories, selected, onSelect }: Props) {
-  return (
-    <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
-      {/* BUG: div com onClick, não é focalizável por teclado */}
+  const chip = (id: string, label: string) => {
+    const active = selected === id;
+    return (
       <div
-        onClick={() => onSelect('')}
+        key={id}
+        onClick={() => onSelect(id)}
         style={{
-          padding: '0.5rem 1rem',
-          borderRadius: '999px',
+          padding: '.375rem .875rem',
+          borderRadius: 999,
           cursor: 'pointer',
-          backgroundColor: selected === '' ? '#3b82f6' : '#f3f4f6',
-          color: selected === '' ? 'white' : '#d1d5db', // BUG: contraste baixo no estado inativo
+          fontSize: 13,
+          fontWeight: 500,
           userSelect: 'none',
+          transition: 'all .15s',
+          background: active ? 'linear-gradient(135deg,#6366f1,#818cf8)' : '#f1f5f9',
+          color: active ? '#fff' : '#94a3b8', // BUG: contraste insuficiente no inativo
+          boxShadow: active ? '0 2px 8px rgba(99,102,241,.3)' : 'none',
         }}
       >
-        Todas
+        {label}
       </div>
-      {categories.map(cat => (
-        // BUG: div com onClick, não é focalizável por teclado
-        <div
-          key={cat.id}
-          onClick={() => onSelect(cat.id)}
-          style={{
-            padding: '0.5rem 1rem',
-            borderRadius: '999px',
-            cursor: 'pointer',
-            backgroundColor: selected === cat.id ? '#3b82f6' : '#f3f4f6',
-            color: selected === cat.id ? 'white' : '#d1d5db', // BUG: contraste baixo
-            userSelect: 'none',
-          }}
-        >
-          {cat.name}
-        </div>
-      ))}
+    );
+  };
+
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '1rem' }}>
+      {chip('', 'Todas')}
+      {categories.map(cat => chip(cat.id, cat.name))}
     </div>
   );
 }

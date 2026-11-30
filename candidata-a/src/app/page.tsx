@@ -18,8 +18,7 @@ export default function Home() {
       .then(data => setCategories(data));
   }, []);
 
-  // BUG: sem AbortController, sem estado de loading, sem tratamento de erro
-  // race condition: trocar filtro rapidamente pode sobrescrever com resposta antiga
+  // BUG: sem AbortController, sem loading, sem erro — race condition ao trocar filtro
   useEffect(() => {
     fetch(`/api/expenses${filter ? `?category=${filter}` : ''}`)
       .then(r => r.json())
@@ -32,35 +31,68 @@ export default function Home() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
-    // Recarrega sem AbortController
     fetch(`/api/expenses${filter ? `?category=${filter}` : ''}`)
       .then(r => r.json())
       .then(data => setExpenses(data));
   };
 
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '2rem' }}>
-      <h1 style={{ marginBottom: '2rem', fontSize: '2rem' }}>Expense Tracker</h1>
+    <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+      {/* Header com gradiente */}
+      <header style={{
+        background: 'linear-gradient(135deg, #6366f1 0%, #818cf8 100%)',
+        padding: '0 2rem',
+        height: '64px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '1rem',
+        boxShadow: '0 2px 12px rgba(99,102,241,.3)',
+      }}>
+        <div style={{
+          width: 36, height: 36,
+          background: 'rgba(255,255,255,.2)',
+          borderRadius: 10,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontSize: 18,
+        }}>💸</div>
         <div>
-          <h2 style={{ marginBottom: '1rem' }}>Adicionar Despesa</h2>
-          <ExpenseForm categories={categories} onAdd={handleAddExpense} />
+          <div style={{ color: 'white', fontWeight: 700, fontSize: '1rem', lineHeight: 1.2 }}>
+            Expense Tracker
+          </div>
+          <div style={{ color: 'rgba(255,255,255,.65)', fontSize: '11px' }}>
+            Controle suas despesas
+          </div>
         </div>
-        <div>
-          <h2 style={{ marginBottom: '1rem' }}>Totais por Categoria</h2>
-          <CategoryTotals expenses={expenses} categories={categories} />
-        </div>
-      </div>
+      </header>
 
-      <div style={{ marginTop: '2rem' }}>
-        <h2 style={{ marginBottom: '1rem' }}>Despesas</h2>
-        <CategoryFilter
-          categories={categories}
-          selected={filter}
-          onSelect={setFilter}
-        />
-        <ExpenseList expenses={expenses} categories={categories} />
+      {/* Body — largura fixa, sem breakpoints */}
+      <div style={{ maxWidth: 980, margin: '2rem auto', padding: '0 2rem' }}>
+
+        {/* Grid 2 colunas SEM breakpoint — bonito no desktop, quebra no mobile */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: '1.5rem',
+          marginBottom: '1.5rem',
+        }}>
+          <div className="card">
+            <p className="section-title">Adicionar Despesa</p>
+            <ExpenseForm categories={categories} onAdd={handleAddExpense} />
+          </div>
+
+          <div className="card">
+            <p className="section-title">Totais por Categoria</p>
+            <CategoryTotals expenses={expenses} categories={categories} />
+          </div>
+        </div>
+
+        <div className="card">
+          <p className="section-title">Despesas ({expenses.length})</p>
+          <CategoryFilter categories={categories} selected={filter} onSelect={setFilter} />
+          <ExpenseList expenses={expenses} categories={categories} />
+        </div>
+
       </div>
     </div>
   );

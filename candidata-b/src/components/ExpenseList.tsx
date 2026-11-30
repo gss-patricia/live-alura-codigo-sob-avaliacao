@@ -10,7 +10,7 @@ interface Props {
 }
 
 export function ExpenseList({ expenses, categories }: Props) {
-  // O(n) — constrói o Map uma vez, não para cada item da lista
+  // O(n) — Map construído uma vez, não para cada item
   const categoryMap = useMemo(
     () => new Map(categories.map(c => [c.id, c])),
     [categories]
@@ -18,34 +18,47 @@ export function ExpenseList({ expenses, categories }: Props) {
 
   if (expenses.length === 0) {
     return (
-      <p className="text-gray-500 text-center py-8">
+      <p className="text-slate-400 text-sm text-center py-10">
         Nenhuma despesa encontrada.
       </p>
     );
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full border-collapse">
+    // overflow-x-auto — tabela rola no mobile sem quebrar o layout
+    <div className="overflow-x-auto -mx-1">
+      <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="bg-gray-100">
-            <th scope="col" className="text-left px-4 py-3 font-semibold text-gray-700">Descrição</th>
-            <th scope="col" className="text-left px-4 py-3 font-semibold text-gray-700">Categoria</th>
-            <th scope="col" className="text-right px-4 py-3 font-semibold text-gray-700">Valor</th>
-            <th scope="col" className="text-left px-4 py-3 font-semibold text-gray-700">Data</th>
+          <tr className="border-b border-slate-100">
+            <th scope="col" className="text-left px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+              Descrição
+            </th>
+            <th scope="col" className="text-left px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+              Categoria
+            </th>
+            <th scope="col" className="text-right px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+              Valor
+            </th>
+            <th scope="col" className="text-left px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+              Data
+            </th>
           </tr>
         </thead>
         <tbody>
           {expenses.map((expense) => {
             const category = categoryMap.get(expense.categoryId);
             return (
-              <tr key={expense.id} className="border-b border-gray-200 hover:bg-gray-50">
-                <td className="px-4 py-3 text-gray-900">{expense.description}</td>
-                <td className="px-4 py-3 text-gray-600">{category?.name ?? 'Sem categoria'}</td>
-                <td className="px-4 py-3 text-right font-mono text-gray-900">
+              <tr key={expense.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
+                <td className="px-3 py-2.5 text-slate-800 font-medium">{expense.description}</td>
+                <td className="px-3 py-2.5">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
+                    {category?.name ?? 'Sem categoria'}
+                  </span>
+                </td>
+                <td className="px-3 py-2.5 text-right font-mono font-semibold text-slate-800 tabular-nums">
                   {fromCents(expense.valueInCents)}
                 </td>
-                <td className="px-4 py-3 text-gray-600">{expense.date}</td>
+                <td className="px-3 py-2.5 text-slate-500">{expense.date}</td>
               </tr>
             );
           })}

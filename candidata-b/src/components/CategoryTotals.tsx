@@ -21,12 +21,23 @@ export function CategoryTotals({ expenses, categories }: Props) {
     }));
   }, [expenses, categories]);
 
+  if (totals.every(t => t.totalInCents === 0)) {
+    return (
+      <p className="text-slate-400 text-sm text-center py-6">
+        Nenhuma despesa ainda.
+      </p>
+    );
+  }
+
   return (
-    <dl className="divide-y divide-gray-200">
+    <dl className="space-y-1">
       {totals.map(({ category, totalInCents }) => (
-        <div key={category.id} className="flex justify-between py-2">
-          <dt className="text-gray-700">{category.name}</dt>
-          <dd className="font-semibold text-gray-900 font-mono">
+        <div
+          key={category.id}
+          className="flex justify-between items-center px-3 py-2 rounded-xl bg-slate-50 hover:bg-blue-50 transition-colors"
+        >
+          <dt className="text-sm text-slate-600">{category.name}</dt>
+          <dd className="text-sm font-semibold text-blue-700 font-mono tabular-nums">
             {fromCents(totalInCents)}
           </dd>
         </div>

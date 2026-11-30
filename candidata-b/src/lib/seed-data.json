@@ -3,140 +3,140 @@
     {
       "id": "1",
       "description": "Despesa 1",
-      "valueInCents": 91887,
+      "valueInCents": 34649,
       "categoryId": "1",
       "date": "2026-11-30"
     },
     {
       "id": "2",
       "description": "Despesa 2",
-      "valueInCents": 119,
+      "valueInCents": 75358,
       "categoryId": "2",
       "date": "2026-11-29"
     },
     {
       "id": "3",
       "description": "Despesa 3",
-      "valueInCents": 33186,
+      "valueInCents": 85903,
       "categoryId": "3",
       "date": "2026-11-28"
     },
     {
       "id": "4",
       "description": "Despesa 4",
-      "valueInCents": 61442,
+      "valueInCents": 56568,
       "categoryId": "4",
       "date": "2026-11-27"
     },
     {
       "id": "5",
       "description": "Despesa 5",
-      "valueInCents": 2313,
+      "valueInCents": 16862,
       "categoryId": "5",
       "date": "2026-11-26"
     },
     {
       "id": "6",
       "description": "Despesa 6",
-      "valueInCents": 11622,
+      "valueInCents": 57276,
       "categoryId": "1",
       "date": "2026-11-25"
     },
     {
       "id": "7",
       "description": "Despesa 7",
-      "valueInCents": 97938,
+      "valueInCents": 63201,
       "categoryId": "2",
       "date": "2026-11-24"
     },
     {
       "id": "8",
       "description": "Despesa 8",
-      "valueInCents": 35818,
+      "valueInCents": 28571,
       "categoryId": "3",
       "date": "2026-11-23"
     },
     {
       "id": "9",
       "description": "Despesa 9",
-      "valueInCents": 64946,
+      "valueInCents": 51893,
       "categoryId": "4",
       "date": "2026-11-22"
     },
     {
       "id": "10",
       "description": "Despesa 10",
-      "valueInCents": 30996,
+      "valueInCents": 57957,
       "categoryId": "5",
       "date": "2026-11-21"
     },
     {
       "id": "11",
       "description": "Despesa 11",
-      "valueInCents": 15869,
+      "valueInCents": 16508,
       "categoryId": "1",
       "date": "2026-11-20"
     },
     {
       "id": "12",
       "description": "Despesa 12",
-      "valueInCents": 40519,
+      "valueInCents": 51817,
       "categoryId": "2",
       "date": "2026-11-19"
     },
     {
       "id": "13",
       "description": "Despesa 13",
-      "valueInCents": 52302,
+      "valueInCents": 43947,
       "categoryId": "3",
       "date": "2026-11-18"
     },
     {
       "id": "14",
       "description": "Despesa 14",
-      "valueInCents": 48295,
+      "valueInCents": 59800,
       "categoryId": "4",
       "date": "2026-11-17"
     },
     {
       "id": "15",
       "description": "Despesa 15",
-      "valueInCents": 53541,
+      "valueInCents": 53652,
       "categoryId": "5",
       "date": "2026-11-16"
     },
     {
       "id": "16",
       "description": "Despesa 16",
-      "valueInCents": 66181,
+      "valueInCents": 21371,
       "categoryId": "1",
       "date": "2026-11-15"
     },
     {
       "id": "17",
       "description": "Despesa 17",
-      "valueInCents": 87248,
+      "valueInCents": 33010,
       "categoryId": "2",
       "date": "2026-11-14"
     },
     {
       "id": "18",
       "description": "Despesa 18",
-      "valueInCents": 76872,
+      "valueInCents": 53381,
       "categoryId": "3",
       "date": "2026-11-13"
     },
     {
       "id": "19",
       "description": "Despesa 19",
-      "valueInCents": 57317,
+      "valueInCents": 96955,
       "categoryId": "4",
       "date": "2026-11-12"
     },
     {
       "id": "20",
       "description": "Despesa 20",
-      "valueInCents": 83021,
+      "valueInCents": 85670,
       "categoryId": "5",
       "date": "2026-11-11"
     }

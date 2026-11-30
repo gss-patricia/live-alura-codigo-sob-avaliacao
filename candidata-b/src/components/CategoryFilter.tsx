@@ -9,17 +9,17 @@ interface Props {
 }
 
 export function CategoryFilter({ categories, selected, onSelect }: Props) {
+  const base = 'px-3 py-1.5 rounded-full text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1';
+  const active = 'bg-blue-600 text-white shadow-sm';
+  const inactive = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+
   return (
     <nav aria-label="Filtro por categoria" className="flex flex-wrap gap-2 mb-4">
       <button
         type="button"
         onClick={() => onSelect('')}
         aria-pressed={selected === ''}
-        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-          selected === ''
-            ? 'bg-blue-600 text-white'
-            : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-        }`}
+        className={`${base} ${selected === '' ? active : inactive}`}
       >
         Todas
       </button>
@@ -30,11 +30,7 @@ export function CategoryFilter({ categories, selected, onSelect }: Props) {
           type="button"
           onClick={() => onSelect(cat.id)}
           aria-pressed={selected === cat.id}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-            selected === cat.id
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-          }`}
+          className={`${base} ${selected === cat.id ? active : inactive}`}
         >
           {cat.name}
         </button>

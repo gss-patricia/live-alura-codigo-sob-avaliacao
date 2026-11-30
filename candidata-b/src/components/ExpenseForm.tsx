@@ -40,27 +40,27 @@ export function ExpenseForm({ categories, onAdd }: Props) {
     }
   };
 
+  const fieldClass = 'w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-slate-50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition';
+  const labelClass = 'block text-xs font-medium text-slate-600 mb-1';
+
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-3" noValidate>
       <div>
-        <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
-          Descrição
-        </label>
+        <label htmlFor="description" className={labelClass}>Descrição</label>
         <input
           id="description"
           type="text"
           value={description}
           onChange={e => setDescription(e.target.value)}
           required
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Ex: Almoço no restaurante"
+          className={fieldClass}
           aria-required="true"
         />
       </div>
 
       <div>
-        <label htmlFor="value" className="block text-sm font-medium text-gray-700 mb-1">
-          Valor (R$)
-        </label>
+        <label htmlFor="value" className={labelClass}>Valor (R$)</label>
         <input
           id="value"
           type="number"
@@ -69,24 +69,23 @@ export function ExpenseForm({ categories, onAdd }: Props) {
           value={valueReais}
           onChange={e => setValueReais(e.target.value)}
           required
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="0,00"
+          className={fieldClass}
           aria-required="true"
         />
       </div>
 
       <div>
-        <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-1">
-          Categoria
-        </label>
+        <label htmlFor="category" className={labelClass}>Categoria</label>
         <select
           id="category"
           value={categoryId}
           onChange={e => setCategoryId(e.target.value)}
           required
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={fieldClass}
           aria-required="true"
         >
-          <option value="">Selecione uma categoria</option>
+          <option value="">Selecione...</option>
           {categories.map(cat => (
             <option key={cat.id} value={cat.id}>{cat.name}</option>
           ))}
@@ -94,22 +93,20 @@ export function ExpenseForm({ categories, onAdd }: Props) {
       </div>
 
       <div>
-        <label htmlFor="date" className="block text-sm font-medium text-gray-700 mb-1">
-          Data
-        </label>
+        <label htmlFor="date" className={labelClass}>Data</label>
         <input
           id="date"
           type="date"
           value={date}
           onChange={e => setDate(e.target.value)}
           required
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={fieldClass}
           aria-required="true"
         />
       </div>
 
       {error && (
-        <p role="alert" className="text-red-600 text-sm" aria-live="polite">
+        <p role="alert" aria-live="polite" className="text-red-600 text-xs bg-red-50 px-3 py-2 rounded-lg">
           {error}
         </p>
       )}
@@ -117,7 +114,7 @@ export function ExpenseForm({ categories, onAdd }: Props) {
       <button
         type="submit"
         disabled={submitting}
-        className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
       >
         {submitting ? 'Adicionando...' : 'Adicionar Despesa'}
       </button>
