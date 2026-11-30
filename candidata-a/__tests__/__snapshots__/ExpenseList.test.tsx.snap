@@ -1,0 +1,97 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ExpenseList renders empty state 1`] = `
+<div>
+  <div
+    class="container"
+  >
+    <table
+      class="table"
+    >
+      <thead>
+        <tr>
+          <th>
+            Descrição
+          </th>
+          <th>
+            Categoria
+          </th>
+          <th>
+            Valor
+          </th>
+          <th>
+            Data
+          </th>
+        </tr>
+      </thead>
+      <tbody />
+    </table>
+    <p
+      class="empty"
+    >
+      Nenhuma despesa encontrada.
+    </p>
+  </div>
+</div>
+`;
+
+exports[`ExpenseList renders without crashing 1`] = `
+<div>
+  <div
+    class="container"
+  >
+    <table
+      class="table"
+    >
+      <thead>
+        <tr>
+          <th>
+            Descrição
+          </th>
+          <th>
+            Categoria
+          </th>
+          <th>
+            Valor
+          </th>
+          <th>
+            Data
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Almoço
+          </td>
+          <td>
+            Alimentação
+          </td>
+          <td>
+            R$ 
+            25.9
+          </td>
+          <td>
+            2024-01-15
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uber
+          </td>
+          <td>
+            Transporte
+          </td>
+          <td>
+            R$ 
+            18.5
+          </td>
+          <td>
+            2024-01-15
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+`;
